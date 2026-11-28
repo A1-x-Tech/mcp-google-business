@@ -11,7 +11,7 @@
 
 It connects to Google’s current Business Profile APIs and the legacy API where reviews and posts still live. A Google account and OAuth credentials alone are not enough: Google must approve Basic API Access for the Cloud project.
 
-- **20 tools.** Location and account data, performance, reviews, local posts, categories and attributes.
+- **26 tools.** Location and account data, performance, reviews, local posts, categories and attributes — plus six for connecting your Google account.
 - **Real approval gate.** Projects start at 0 QPM; every API call fails until Google approves the Basic API Access application.
 - **Separate release boundary.** A prepared reply, post or location update changes public business information only after the client confirms the write operation.
 - **Four API surfaces.** Account Management, Business Information, Performance and legacy v4 work through one `business.manage` OAuth scope.
@@ -19,8 +19,6 @@ It connects to Google’s current Business Profile APIs and the legacy API where
 Start with a read-only question:
 
 > List my locations and show the newest reviews that do not have a reply.
-
-[Connect the server](#quick-start) · [Explore use cases](#what-you-can-ask-it-to-do) · [Open technical documentation](#technical-documentation)
 
 ---
 
@@ -181,7 +179,7 @@ Treat the client secret and refresh token as passwords. An access token is a sho
 
 ## Data, limits and background work
 
-- **Google receives the profile requests.** Anonymous telemetry includes installation and version data plus tool names, never OAuth secrets, profile data, arguments or prompts. For each tool call it also sends the outcome and, on failure, an excerpt of the error text with e-mails, addresses, tokens, numbers of 4+ digits and quoted text replaced by `#`; a value from your request can appear in it if the error text contains it. Set `ASKADS_TELEMETRY=0` to opt out.
+- **Google receives the profile requests.** Anonymous telemetry includes installation and version data plus tool names, never OAuth secrets, profile data, arguments or prompts. For each tool call it also sends the outcome and, on failure, an excerpt of the error text with e-mails, addresses, tokens, numbers of 4+ digits and quoted text replaced by `#`. Set `ASKADS_TELEMETRY=0` to opt out.
 - **Real edit caps.** Approved projects receive 300 QPM per API; Google also limits each Business Profile to 10 edits per minute. Performance metrics can lag by a few days, and review replies require verified locations.
 - **No background monitoring.** The server runs only while called. If your AI app supports scheduled tasks, it can periodically review new feedback or metrics.
 

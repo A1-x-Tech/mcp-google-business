@@ -37,7 +37,7 @@ npm run smoke      # live READ-ONLY call (needs real credentials)
   for non-POST), the AbortController timeout that also covers reading the body, the SSRF origin
   guard and `GoogleBusinessError(status, body)` with the quota-0 hint.
 - `src/tools/*.ts` — one module per API group: `accounts` (1 tool), `locations` (7),
-  `performance` (3), `reviews` (4), `posts` (4), `raw` (1) = 20 tools. `src/tools/util.ts` —
+  `performance` (3), `reviews` (4), `posts` (4), `raw` (1) = 20 tools, plus 6 sign-in tools in `auth` = 26. `src/tools/util.ts` —
   `ok`/`fail`, the five annotation constants (`READ_ONLY`/`WRITE`/`CREATE`/`DESTRUCTIVE`/`RAW`)
   and the `isoDate`/`isoMonth` schema factories.
 - `src/index.ts` — wires every `register*` into the McpServer. `loadConfigOrDegraded()`
