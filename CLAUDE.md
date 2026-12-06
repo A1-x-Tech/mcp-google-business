@@ -121,6 +121,7 @@ the tag but does **not** create a GitHub Release; the registry is immutable per 
 2. `npm publish` (runs typecheck + tests + build via `prepublishOnly` / `prepare`).
 3. `git commit`, `git tag -a vX.Y.Z -m vX.Y.Z`, `git push origin main --follow-tags`.
 4. **GitHub Release:** `gh release create vX.Y.Z --title vX.Y.Z --generate-notes --verify-tag`.
-5. **Official MCP registry:** `mcp-publisher logout && mcp-publisher login github --token
-   "$(gh auth token)" && mcp-publisher publish` (token login — device-flow does not see the
-   organization).
+5. **Official MCP registry:** `mcp-publisher logout && mcp-publisher login github && mcp-publisher publish`
+   with `MCP_GITHUB_TOKEN` set to a classic PAT (`ghp_…`, only `read:org`) of an A1-x-Tech Owner.
+   `gh auth token` (`gho_…`) is rejected since 2026-12-06, and the device flow sees no
+   organizations; details in `docs/PUBLISHING.md`.
