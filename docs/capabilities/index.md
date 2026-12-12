@@ -11,7 +11,7 @@ Use this catalog to choose a ready-made capability. Full parameter schemas and A
 - [Save the OAuth client](./set-client.md) — Reads the OAuth client JSON downloaded from Google Cloud Console and stores it for every mcp-google-* server to reuse. **Impact:** changes data.
 - [Start the login](./start-login.md) — Opens a loopback + PKCE login and returns the Google consent URL for the user to approve in their browser. **Impact:** changes data.
 - [Finish the login](./finish-login.md) — Exchanges the approved consent for tokens, stores them owner-only and verifies that the connection really works. **Impact:** changes data.
-- [Disconnect](./logout.md) — Revokes the stored token at Google and deletes the local login; environment credentials are left untouched. **Impact:** destructive operation.
+- [Disconnect](./logout.md) — Deletes the locally stored login; the app's access at Google stays in place, and environment credentials are left untouched. **Impact:** destructive operation.
 
 ## Local posts
 
